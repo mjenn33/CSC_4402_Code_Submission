@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Cashier Page</title>
+
+    <style>
+    body {
+      background-color: #61d091; /* Changes the entire page */
+    }
+    </style>
+</head>
+<body>
+
+    <h2>Make a Purchase</h2>
+
+    <form action="/buy" method="POST">
+        <input type="email" name="custEmail" placeholder="Customer Email">
+        <input type="text" name="brand" placeholder="Brand Name">
+        <input type="text" name="shoeName" placeholder="Shoe Name">
+        <input type="number" name="size" placeholder="Size">
+        <input type="text" name="color" placeholder="Color">
+        <input type="number" step="0.01" name="price" placeholder="Price">
+        <input type="number" name="quantity" placeholder="Quantity">
+
+        <button type="submit">Purchase</button>
+    </form>
+
+    <h2>View all Purchases</h2>
+
+    <table>
+        <tr>
+            <th>Purchase_ID</th>
+            <th>Customer_ID</th>
+            <th>Shoe_ID</th>
+            <th>Quantity</th>
+            <th>Price</th>
+        </tr>
+        {% for row in data %}
+        <tr>
+            <td>{{ row[0] }}</td>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[4] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+</body>
+</html>
